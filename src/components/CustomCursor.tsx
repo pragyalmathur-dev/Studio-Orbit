@@ -111,13 +111,13 @@ export const CustomCursor: React.FC = () => {
             : 'scale-100'
         }`}
       >
-        {/* Subtle brand glow / halo */}
-        <span className="absolute -inset-1 rounded-full bg-[#1F3D2B]/25 blur-[2px]" />
+        {/* Subtle editorial halo */}
+        <span className="absolute -inset-1 rounded-full bg-[#211F1B]/15 blur-[2px]" />
 
-        {/* Outer brand circle */}
-        <div className="relative w-2.5 h-2.5 rounded-full bg-[#F5EFE4] border border-[#1F3D2B] shadow-[0_1px_4px_rgba(31,61,43,0.4)] flex items-center justify-center">
-          {/* Inner green center dot */}
-          <span className="w-1 h-1 rounded-full bg-[#1F3D2B]" />
+        {/* Outer editorial circle */}
+        <div className="relative w-2.5 h-2.5 rounded-full bg-[#F4F0E8] border border-[#211F1B] flex items-center justify-center">
+          {/* Inner ink center dot */}
+          <span className="w-1 h-1 rounded-full bg-[#211F1B]" />
         </div>
       </div>
     </div>

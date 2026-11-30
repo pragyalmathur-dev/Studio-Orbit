@@ -1,232 +1,97 @@
-import React, { useEffect, useRef, useState, useCallback } from 'react';
-import { ChevronRight } from 'lucide-react';
-import { HERO_VIDEO_CONFIG } from '../data/heroVideoConfig';
+import React, { useState } from 'react';
+import { ArrowUpRight } from 'lucide-react';
+import heroDesignStudio from '../assets/images/hero_design_studio_1796035269017.jpg';
 
 interface HeroVideoProps {
   onNavigateToWork: () => void;
-  onNavigateToContact: (service?: string) => void;
 }
-
-const VIDEO_SOURCES = [
-  HERO_VIDEO_CONFIG.videoSrc,
-  ...HERO_VIDEO_CONFIG.alternateVideoSrcs,
-];
 
 export const HeroVideo: React.FC<HeroVideoProps> = ({
   onNavigateToWork,
 }) => {
-  const heroRef = useRef<HTMLDivElement>(null);
-  const videoRef = useRef<HTMLVideoElement>(null);
+  const [imgFailed, setImgFailed] = useState(false);
 
-  // Playback state
-  const [, setIsPlaying] = useState(false);
-  const [reducedMotion, setReducedMotion] = useState(false);
-  const [currentVideoSrcIndex, setCurrentVideoSrcIndex] = useState(0);
-
-  const currentVideoSrc = VIDEO_SOURCES[currentVideoSrcIndex] || HERO_VIDEO_CONFIG.videoSrc;
-
-  // 1. Detect prefers-reduced-motion
-  useEffect(() => {
-    const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
-    if (motionQuery.matches) {
-      setReducedMotion(true);
-    }
-    const motionHandler = (e: MediaQueryListEvent) => setReducedMotion(e.matches);
-    motionQuery.addEventListener('change', motionHandler);
-    return () => motionQuery.removeEventListener('change', motionHandler);
-  }, []);
-
-  // 2. Playback attempts with resilient muted autoplay
-  const attemptPlay = useCallback(async () => {
-    const video = videoRef.current;
-    if (!video) return;
-
-    try {
-      video.defaultMuted = true;
-      video.muted = true;
-      video.playbackRate = 1.0;
-      await video.play();
-      setIsPlaying(true);
-    } catch {
-      setIsPlaying(false);
-    }
-  }, []);
-
-  // 3. Initialize video playback once source is mounted
-  useEffect(() => {
-    const video = videoRef.current;
-    if (!video) return;
-
-    // Enforce HTML media properties directly on DOM node
-    video.defaultMuted = true;
-    video.muted = true;
-    video.playsInline = true;
-
-    if (reducedMotion) {
-      video.pause();
-      setIsPlaying(false);
-      return;
-    }
-
-    const handleCanPlay = () => {
-      attemptPlay();
-    };
-
-    const handlePlaying = () => {
-      setIsPlaying(true);
-    };
-
-    const handlePause = () => {
-      setIsPlaying(false);
-    };
-
-    const handleError = () => {
-      if (currentVideoSrcIndex < VIDEO_SOURCES.length - 1) {
-        setCurrentVideoSrcIndex((prev) => prev + 1);
-      }
-    };
-
-    video.addEventListener('canplay', handleCanPlay);
-    video.addEventListener('playing', handlePlaying);
-    video.addEventListener('pause', handlePause);
-    video.addEventListener('error', handleError);
-
-    // Initial attempt immediately
-    attemptPlay();
-
-    // User interaction unlocker for strict mobile / browser autoplay policies
-    const unlockPlay = () => {
-      if (videoRef.current && videoRef.current.paused && !reducedMotion) {
-        videoRef.current.play().catch(() => {});
-      }
-    };
-
-    window.addEventListener('pointerdown', unlockPlay, { once: true });
-    window.addEventListener('touchstart', unlockPlay, { once: true });
-    window.addEventListener('scroll', unlockPlay, { once: true, passive: true });
-
-    return () => {
-      video.removeEventListener('canplay', handleCanPlay);
-      video.removeEventListener('playing', handlePlaying);
-      video.removeEventListener('pause', handlePause);
-      video.removeEventListener('error', handleError);
-      window.removeEventListener('pointerdown', unlockPlay);
-      window.removeEventListener('touchstart', unlockPlay);
-      window.removeEventListener('scroll', unlockPlay);
-    };
-  }, [attemptPlay, reducedMotion, currentVideoSrcIndex]);
-
-  // 4. Performance: Pause when hero is scrolled offscreen or browser tab is hidden
-  useEffect(() => {
-    const heroEl = heroRef.current;
-    const video = videoRef.current;
-    if (!heroEl || !video) return;
-
-    let wasPlayingBeforeHidden = false;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (!videoRef.current || reducedMotion) return;
-
-          if (entry.isIntersecting) {
-            if (wasPlayingBeforeHidden || !videoRef.current.paused) {
-              videoRef.current.play().catch(() => {});
-              setIsPlaying(true);
-            }
-          } else {
-            if (!videoRef.current.paused) {
-              wasPlayingBeforeHidden = true;
-              videoRef.current.pause();
-              setIsPlaying(false);
-            }
-          }
-        });
-      },
-      { threshold: 0.05 }
-    );
-
-    observer.observe(heroEl);
-
-    const handleVisibilityChange = () => {
-      if (!videoRef.current || reducedMotion) return;
-      if (document.hidden) {
-        if (!videoRef.current.paused) {
-          wasPlayingBeforeHidden = true;
-          videoRef.current.pause();
-          setIsPlaying(false);
-        }
-      } else if (wasPlayingBeforeHidden) {
-        videoRef.current.play().catch(() => {});
-        setIsPlaying(true);
-      }
-    };
-
-    document.addEventListener('visibilitychange', handleVisibilityChange);
-
-    return () => {
-      observer.disconnect();
-      document.removeEventListener('visibilitychange', handleVisibilityChange);
-    };
-  }, [reducedMotion]);
+  const handleExploreClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    e.preventDefault();
+    onNavigateToWork();
+  };
 
   return (
     <section
-      ref={heroRef}
       id="hero"
-      aria-label="Studio Orbit hero presentation"
-      className="relative w-full min-h-[92vh] flex flex-col justify-center overflow-hidden bg-gradient-to-br from-[#F5EFE4] via-[#EDE3D0] to-[#E4D6BC]"
+      aria-label="Studio Orbit introduction"
+      className="relative w-full bg-[#F4F0E8] overflow-hidden lg:min-h-[760px] xl:min-h-[840px] flex flex-col justify-center"
     >
-      {/* BACKGROUND LAYER: HTML5 Video Element */}
-      <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
-        <video
-          ref={videoRef}
-          src={currentVideoSrc}
-          autoPlay={!reducedMotion}
-          muted
-          loop
-          playsInline
-          controls={false}
-          preload="auto"
+      {/* Desktop Full-Bleed Background Still Photograph */}
+      {!imgFailed && (
+        <div
           aria-hidden="true"
-          tabIndex={-1}
-          className="w-full h-full object-cover object-[58%_center] md:object-[62%_center]"
-        />
-      </div>
+          className="hidden lg:block absolute inset-0 z-0 pointer-events-none"
+        >
+          <img
+            src={heroDesignStudio}
+            alt=""
+            referrerPolicy="no-referrer"
+            onError={() => setImgFailed(true)}
+            className="w-full h-full object-cover object-[42%_center] xl:object-right select-none"
+          />
+        </div>
+      )}
 
-      {/* GRADIENT OVERLAYS (Soft Sand Beige atmospheric transition) */}
-      <div className="pointer-events-none absolute bottom-0 inset-x-0 z-10 h-28 bg-gradient-to-t from-[#FAF6EE] via-[#F5EFE4]/60 to-transparent" />
-      <div className="pointer-events-none absolute top-0 inset-x-0 z-10 h-24 bg-gradient-to-b from-[#FAF6EE]/55 via-[#F5EFE4]/25 to-transparent" />
+      {/* Editorial Left-Aligned Content */}
+      <div className="relative z-10 w-full px-6 md:px-[6.5%] pt-28 pb-12 md:pt-32 md:pb-14 lg:pt-36 lg:pb-28 xl:pt-44 xl:pb-32">
+        <div className="max-w-[480px] lg:max-w-[430px] xl:max-w-[480px]">
+          {/* Eyebrow with thin editorial rule */}
+          <div className="flex items-center gap-4 mb-6 lg:mb-7">
+            <span className="text-[11px] font-medium uppercase tracking-[0.18em] text-[#211F1B]">
+              A CREATIVE DESIGN STUDIO
+            </span>
+            <span aria-hidden="true" className="w-10 h-px bg-[#211F1B]/45 shrink-0" />
+          </div>
 
-      {/* HERO CONTENT: Translucent Sand Beige Glassmorphism Panel */}
-      <div className="relative z-20 px-6 md:px-12 lg:px-20 py-20 md:py-24 my-auto max-w-2xl lg:max-w-[40rem]">
-        <div className="relative backdrop-blur-md bg-gradient-to-br from-[#FAF6EE]/82 via-[#F5EFE4]/74 to-[#E8DCC4]/60 border border-[#FAF6EE]/80 shadow-[0_12px_36px_0_rgba(31,61,43,0.1)] rounded-2xl sm:rounded-3xl p-7 sm:p-9 md:p-10 ring-1 ring-[#1F3D2B]/8 overflow-hidden">
-          {/* Subtle translucent glass sheen */}
-          <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-white/45 via-transparent to-[#E8DCC4]/15" />
+          {/* Primary Display Headline (Single H1) */}
+          <h1 className="text-[2.75rem] sm:text-[3.6rem] lg:text-[4.25rem] xl:text-[4.75rem] text-[#211F1B] font-light leading-[1.02] tracking-[-0.03em] mb-7 lg:mb-8">
+            Ideas<br className="hidden lg:inline" />{' '}
+            into<br className="hidden lg:inline" />{' '}
+            Experience.
+          </h1>
 
-          <div className="relative z-10">
-            {/* Eyebrow removed per user screenshot request */}
-            <h1 className="font-serif text-3xl sm:text-5xl md:text-[3.25rem] text-[#1F3D2B] leading-[1.08] font-normal mb-5 tracking-tight">
-              Build a brand.<br />
-              Shape what comes next.
-            </h1>
-
-            <p className="text-sm sm:text-base md:text-lg text-[#1F3D2B]/90 font-light leading-relaxed mb-8 max-w-xl">
-              We create brands with a clear identity and help established businesses evolve through strategy, design, and digital experiences.
+          {/* Two-paragraph Editorial Introduction */}
+          <div className="space-y-4 text-[15px] sm:text-base text-[#211F1B]/90 leading-[1.65] font-normal mb-9 lg:mb-10 max-w-[480px]">
+            <p>
+              We bring together strategy, design and storytelling to shape brands and digital experiences. Our approach is rooted in curiosity, clarity and a belief that good design begins with understanding.
             </p>
+            <p>
+              We work across disciplines, turning ideas into thoughtful, distinct and enduring expressions.
+            </p>
+          </div>
 
-            <div className="flex flex-wrap items-center gap-3.5">
-              <button
-                onClick={onNavigateToWork}
-                className="px-6 py-3.5 text-xs sm:text-sm font-medium text-[#FAF6EE] bg-[#1F3D2B] hover:bg-[#295039] rounded-md transition-all shadow-sm flex items-center gap-2 group cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1F3D2B]"
-              >
-                <span>View our work</span>
-                <ChevronRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 text-[#FAF6EE]" />
-              </button>
-            </div>
+          {/* Underlined Text CTA */}
+          <div>
+            <a
+              href="#selected-work"
+              onClick={handleExploreClick}
+              className="group inline-flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.16em] text-[#211F1B] border-b border-[#211F1B] pb-1.5 hover:opacity-70 transition-opacity whitespace-nowrap"
+            >
+              <span>EXPLORE OUR WORK</span>
+              <ArrowUpRight className="w-3.5 h-3.5 stroke-[1.75] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            </a>
           </div>
         </div>
       </div>
+
+      {/* Mobile & Tablet Still Photograph Beneath Copy for Clean Readability at 375px and 768px */}
+      {!imgFailed && (
+        <div className="lg:hidden w-full aspect-[16/10] sm:aspect-[16/9] bg-[#EBE5D9] overflow-hidden">
+          <img
+            src={heroDesignStudio}
+            alt="Curated brand design studio table with a linen-bound brand book, color paper swatches, embossed stationery cards, and a brass architect ruler in warm sunlight"
+            referrerPolicy="no-referrer"
+            onError={() => setImgFailed(true)}
+            className="w-full h-full object-cover object-right select-none"
+          />
+        </div>
+      )}
     </section>
   );
 };

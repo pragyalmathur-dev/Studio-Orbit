@@ -250,25 +250,18 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
       role="dialog"
       aria-modal="true"
       aria-label={`${project.title} PDF Portfolio`}
-      className="fixed inset-0 z-[100000] w-screen h-screen bg-gradient-to-b from-[#FAF6EE] via-[#F5EFE4] to-[#EDE3D2] overflow-hidden flex flex-col items-center justify-center m-0 p-0 select-none"
+      className="fixed inset-0 z-[100000] w-screen h-screen bg-[#F4F0E8] overflow-hidden flex flex-col items-center justify-center m-0 p-0 select-none"
     >
-      {/* 
-        Close Button:
-        Fixed at top right over the scrollable document.
-      */}
+      {/* Close Button: Fixed at top right over the scrollable document */}
       <button
         onClick={onClose}
-        className="fixed top-4 right-4 sm:top-6 sm:right-6 z-[100002] p-2.5 sm:p-3 rounded-full bg-[#1F3D2B] hover:bg-[#295039] text-[#FAF6EE] shadow-2xl backdrop-blur-md transition-all duration-200 hover:scale-110 active:scale-95 cursor-pointer flex items-center justify-center focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1F3D2B]"
+        className="fixed top-4 right-4 sm:top-6 sm:right-6 z-[100002] w-11 h-11 bg-[#383D2B] hover:bg-[#2C3022] text-[#F4F0E8] transition-colors duration-200 cursor-pointer flex items-center justify-center focus:outline-none focus-visible:ring-2 focus-visible:ring-[#211F1B]"
         aria-label="Close PDF viewer"
       >
-        <X className="w-5 h-5 sm:w-6 sm:h-6 stroke-[2.5]" />
+        <X className="w-5 h-5 stroke-[1.75]" />
       </button>
 
-      {/* 
-        Scrollable Document Viewport:
-        Renders every page of the PDF directly on HTML5 canvas elements.
-        Chrome native PDF plugin cannot block this.
-      */}
+      {/* Scrollable Document Viewport */}
       <div
         ref={scrollContainerRef}
         className="w-full h-full overflow-y-auto overscroll-contain flex flex-col items-center py-8 sm:py-12 px-3 sm:px-6 space-y-4"
@@ -284,35 +277,35 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
           ))
         ) : errorState === 'not_found' ? (
           <div className="flex-1 flex flex-col items-center justify-center text-center max-w-lg p-8 my-auto">
-            <div className="w-16 h-16 rounded-full bg-[#1F3D2B]/10 border border-[#1F3D2B]/25 flex items-center justify-center text-[#1F3D2B] mb-5">
-              <FileText className="w-8 h-8 stroke-[1.5]" />
+            <div className="w-14 h-14 border border-[#211F1B]/20 flex items-center justify-center text-[#211F1B] mb-6">
+              <FileText className="w-7 h-7 stroke-[1.5]" />
             </div>
-            <span className="text-xs font-mono uppercase tracking-[0.2em] text-[#1F3D2B]/70 block mb-2 font-semibold">
-              PDF Document Upload
+            <span className="text-[11px] uppercase tracking-[0.2em] text-[#57534B] block mb-2">
+              Case Study Document
             </span>
-            <h3 className="font-serif text-2xl sm:text-3xl text-[#1F3D2B] font-normal mb-3">
+            <h3 className="font-serif text-3xl text-[#211F1B] font-normal mb-3">
               {project.title}
             </h3>
-            <p className="text-sm text-[#1F3D2B]/85 font-light leading-relaxed mb-5">
+            <p className="text-sm text-[#57534B] leading-relaxed mb-5">
               The portfolio document will display here once uploaded to the following path in your project:
             </p>
-            <div className="px-4 py-2.5 rounded-lg bg-[#1F3D2B]/10 border border-[#1F3D2B]/25 text-xs font-mono text-[#1F3D2B] mb-6 select-all font-semibold">
+            <div className="px-4 py-2.5 border border-[#211F1B]/20 bg-[#EBE5D9] text-xs font-mono text-[#211F1B] mb-6 select-all">
               /public/assets/work/{pdfFileName}
             </div>
-            <p className="text-xs text-[#1F3D2B]/70 font-light">
-              Press the top right cross button or hit Esc to return.
+            <p className="text-xs text-[#57534B]">
+              Press the close button or hit Esc to return.
             </p>
           </div>
         ) : errorState === 'error' ? (
           <div className="flex-1 flex flex-col items-center justify-center text-center max-w-md p-8 my-auto">
-            <div className="w-14 h-14 rounded-full bg-[#1F3D2B]/10 border border-[#1F3D2B]/25 flex items-center justify-center text-[#1F3D2B] mb-4">
-              <AlertCircle className="w-7 h-7 text-[#1F3D2B]" />
+            <div className="w-14 h-14 border border-[#211F1B]/20 flex items-center justify-center text-[#211F1B] mb-4">
+              <AlertCircle className="w-6 h-6 text-[#211F1B]" />
             </div>
-            <h3 className="font-serif text-2xl text-[#1F3D2B] font-normal mb-2">
+            <h3 className="font-serif text-2xl text-[#211F1B] font-normal mb-2">
               Unable to load document
             </h3>
-            <p className="text-xs text-[#1F3D2B]/80 font-light leading-relaxed mb-4">
-              Please ensure the PDF file in <span className="font-mono font-medium">/public/assets/work/{pdfFileName}</span> is a valid, non-empty PDF file.
+            <p className="text-xs text-[#57534B] leading-relaxed mb-4">
+              Please ensure the PDF file in <span className="font-mono font-medium text-[#211F1B]">/public/assets/work/{pdfFileName}</span> is a valid, non-empty PDF file.
             </p>
           </div>
         ) : null}

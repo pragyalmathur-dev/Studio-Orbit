@@ -97,6 +97,20 @@ export const STUDIO_CONFIG = {
   copyrightYear: 2026,
 };
 
+export const WHAT_WE_DO_SERVICES: string[] = [
+  'Brand Strategy & Consulting',
+  'Design & Branding',
+  'Social Media Marketing',
+  'Influencer & Creator Marketing',
+  'Digital & Performance Marketing',
+  'Search Marketing',
+  'Content Marketing & Copywriting',
+  'Website Design & Development',
+  'Photography, Film & Video Production',
+  'Public Relations & Communications',
+  'Email & CRM Marketing',
+];
+
 export const CORE_OFFERINGS: CoreOffering[] = [
   {
     number: '01',

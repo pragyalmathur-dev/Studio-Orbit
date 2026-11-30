@@ -1,61 +1,76 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Menu, X } from 'lucide-react';
 import { STUDIO_CONFIG } from '../data/studioContent';
 
+export type SectionId = 'hero' | 'about' | 'our-focus' | 'selected-work' | 'contact';
+
+export const NAV_ITEMS: Array<{ id: SectionId; label: string; href: string }> = [
+  { id: 'hero', label: 'HOME', href: '#hero' },
+  { id: 'about', label: 'ABOUT US', href: '#about' },
+  { id: 'our-focus', label: 'WHAT WE DO', href: '#our-focus' },
+  { id: 'selected-work', label: 'OUR WORK', href: '#selected-work' },
+  { id: 'contact', label: 'CONTACT', href: '#contact' },
+];
+
 interface NavigationProps {
-  currentPage: 'home' | 'services' | 'contact';
-  onNavigate: (page: 'home' | 'services' | 'contact') => void;
-  onNavigateSection?: (sectionId: string) => void;
+  activeSection: SectionId;
+  onSelectSection: (sectionId: SectionId) => void;
 }
 
 export const Navigation: React.FC<NavigationProps> = ({
-  currentPage,
-  onNavigate,
-  onNavigateSection,
+  activeSection,
+  onSelectSection,
 }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
   const [logoError, setLogoError] = useState(false);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
 
-  const navItems = [
-    { id: 'about', label: 'About Us', type: 'section' as const, target: 'about' },
-    { id: 'work', label: 'Our Work', type: 'section' as const, target: 'selected-work' },
-    { id: 'services', label: 'Services', type: 'section' as const, target: 'our-focus' },
-    { id: 'contact', label: 'Contact Us', type: 'page' as const, target: 'contact' },
-  ];
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 36);
+    };
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
 
-  const handleItemClick = (item: (typeof navItems)[number]) => {
-    setMobileMenuOpen(false);
-    if (item.type === 'page') {
-      onNavigate('contact');
-    } else {
-      if (onNavigateSection) {
-        onNavigateSection(item.target);
-      } else {
-        if (currentPage !== 'home') {
-          onNavigate('home');
-          setTimeout(() => {
-            const el = document.getElementById(item.target);
-            if (el) el.scrollIntoView({ behavior: 'smooth' });
-          }, 100);
-        } else {
-          const el = document.getElementById(item.target);
-          if (el) el.scrollIntoView({ behavior: 'smooth' });
-        }
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setMobileMenuOpen(false);
+        menuButtonRef.current?.focus();
       }
-    }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [mobileMenuOpen]);
+
+  const handleLinkClick = (
+    e: React.MouseEvent<HTMLAnchorElement>,
+    sectionId: SectionId
+  ) => {
+    e.preventDefault();
+    setMobileMenuOpen(false);
+    onSelectSection(sectionId);
   };
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-40 bg-gradient-to-r from-[#FAF6EE]/95 via-[#F5EFE4]/92 to-[#EFE6D6]/95 border-b border-[#1F3D2B]/15 text-[#1F3D2B] backdrop-blur-md transition-colors">
-      <div className="max-w-7xl mx-auto px-6 lg:px-12 h-16 sm:h-20 flex items-center justify-between">
-        {/* Zone 1: Brand Logo */}
-        <button
-          onClick={() => {
-            onNavigate('home');
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-          }}
-          className="flex items-center hover:opacity-85 transition-opacity text-left cursor-pointer shrink-0 overflow-hidden h-12 sm:h-14"
-          aria-label={`${STUDIO_CONFIG.name} Home`}
+    <header
+      className={`fixed top-0 left-0 right-0 z-40 transition-colors duration-200 ${
+        isScrolled || mobileMenuOpen
+          ? 'bg-[#F4F0E8]/95 backdrop-blur-sm border-b border-[#211F1B]/12'
+          : 'bg-[#F4F0E8] lg:bg-transparent border-b border-[#211F1B]/10 lg:border-transparent'
+      }`}
+    >
+      <div className="w-full px-6 md:px-[6.5%] h-16 md:h-20 flex items-center justify-between gap-6">
+        {/* Brand Wordmark */}
+        <a
+          href="#hero"
+          onClick={(e) => handleLinkClick(e, 'hero')}
+          className="flex items-center hover:opacity-80 transition-opacity shrink-0 overflow-hidden h-10 md:h-12 focus-visible:outline-2 focus-visible:outline-[#383D2B] focus-visible:outline-offset-4"
+          aria-label={`${STUDIO_CONFIG.name} — Back to top`}
         >
           {!logoError ? (
             <img
@@ -63,65 +78,89 @@ export const Navigation: React.FC<NavigationProps> = ({
               alt={STUDIO_CONFIG.name}
               referrerPolicy="no-referrer"
               onError={() => setLogoError(true)}
-              className="h-[74px] sm:h-[92px] w-auto object-contain -ml-2 mix-blend-multiply select-none"
+              className="h-[64px] md:h-[76px] w-auto object-contain -ml-1.5 mix-blend-multiply select-none"
             />
           ) : (
-            <span className="font-serif text-xl sm:text-2xl font-normal tracking-tight text-[#1F3D2B] whitespace-nowrap">
+            <span className="font-serif text-2xl font-normal tracking-tight text-[#211F1B] whitespace-nowrap">
               {STUDIO_CONFIG.name}
             </span>
           )}
-        </button>
+        </a>
 
-        {/* Zone 2: Navigation Links */}
-        <nav className="hidden md:flex items-center gap-8 text-sm font-medium tracking-normal">
-          {navItems.map((item) => {
-            const isActive = item.type === 'page' && currentPage === 'contact';
+        {/* Desktop & Tablet Navigation Links */}
+        <nav
+          aria-label="Primary navigation"
+          className="hidden md:flex items-center md:gap-5 lg:gap-9"
+        >
+          {NAV_ITEMS.map((item) => {
+            const isActive = activeSection === item.id;
             return (
-              <button
+              <a
                 key={item.id}
-                onClick={() => handleItemClick(item)}
-                className={`transition-colors relative py-1 cursor-pointer whitespace-nowrap ${
+                href={item.href}
+                onClick={(e) => handleLinkClick(e, item.id)}
+                aria-current={isActive ? 'page' : undefined}
+                className={`text-[11px] font-medium tracking-[0.14em] uppercase whitespace-nowrap shrink-0 py-1 border-b transition-colors duration-200 ${
                   isActive
-                    ? 'text-[#1F3D2B] font-semibold'
-                    : 'text-[#1F3D2B]/75 hover:text-[#1F3D2B]'
+                    ? 'text-[#211F1B] border-[#211F1B]'
+                    : 'text-[#211F1B]/75 border-transparent hover:text-[#211F1B] hover:border-[#211F1B]/45'
                 }`}
               >
                 {item.label}
-                {isActive && (
-                  <span className="absolute bottom-0 left-0 right-0 h-[1.5px] rounded-full bg-[#1F3D2B]" />
-                )}
-              </button>
+              </a>
             );
           })}
         </nav>
 
-        {/* Zone 3: Mobile Menu Toggle only (Let's Talk removed per request) */}
-        <div className="flex items-center md:hidden">
-          <button
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="p-2 rounded-md hover:bg-[#1F3D2B]/10 text-[#1F3D2B] transition-colors cursor-pointer"
-            aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-          >
-            {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-          </button>
-        </div>
+        {/* Mobile Menu Toggle */}
+        <button
+          ref={menuButtonRef}
+          type="button"
+          onClick={() => setMobileMenuOpen((prev) => !prev)}
+          aria-expanded={mobileMenuOpen}
+          aria-controls="mobile-nav-menu"
+          aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+          className="md:hidden w-11 h-11 -mr-2 flex items-center justify-center text-[#211F1B] hover:opacity-75 transition-opacity cursor-pointer"
+        >
+          {mobileMenuOpen ? <X className="w-5 h-5 stroke-[1.75]" /> : <Menu className="w-5 h-5 stroke-[1.75]" />}
+        </button>
       </div>
 
-      {/* Mobile Drawer Menu */}
+      {/* Mobile Navigation Drawer */}
       {mobileMenuOpen && (
-        <div className="md:hidden px-6 py-6 border-t bg-gradient-to-b from-[#FAF6EE] to-[#F5EFE4] border-[#1F3D2B]/15 text-[#1F3D2B]">
-          <div className="flex flex-col gap-4">
-            {navItems.map((item) => (
-              <button
-                key={item.id}
-                onClick={() => handleItemClick(item)}
-                className="text-left text-lg font-serif py-1 text-[#1F3D2B] hover:underline transition-all"
-              >
-                {item.label}
-              </button>
-            ))}
-          </div>
-        </div>
+        <nav
+          id="mobile-nav-menu"
+          aria-label="Mobile navigation"
+          className="md:hidden bg-[#F4F0E8] border-t border-[#211F1B]/12 px-6 py-5"
+        >
+          <ul className="flex flex-col divide-y divide-[#211F1B]/10">
+            {NAV_ITEMS.map((item) => {
+              const isActive = activeSection === item.id;
+              return (
+                <li key={item.id}>
+                  <a
+                    href={item.href}
+                    onClick={(e) => handleLinkClick(e, item.id)}
+                    aria-current={isActive ? 'page' : undefined}
+                    className={`flex items-center justify-between py-3.5 text-xs font-medium tracking-[0.16em] uppercase transition-colors ${
+                      isActive ? 'text-[#211F1B]' : 'text-[#57534B] hover:text-[#211F1B]'
+                    }`}
+                  >
+                    <span
+                      className={
+                        isActive
+                          ? 'border-b border-[#211F1B] pb-0.5'
+                          : 'border-b border-transparent pb-0.5'
+                      }
+                    >
+                      {item.label}
+                    </span>
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+        </nav>
       )}
     </header>
   );
