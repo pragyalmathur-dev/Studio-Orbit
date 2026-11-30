@@ -858,6 +858,100 @@ export const SELECTED_PROJECTS: SelectedProject[] = [
       },
     ],
   },
+
+  // 10. PODCAST - IT MATTERS (BRANDING)
+  {
+    id: 'podcast-it-matters',
+    title: 'Podcast - It Matters',
+    subtitle: 'Podcast visual identity, cover artwork system, and multi-channel digital storytelling collateral.',
+    client: 'It Matters with Aaviah',
+    category: 'Branding',
+    label: 'Branding',
+    imageUrl: '/assets/homepage/services/podcastitmatters.png',
+    pdfUrl: '/assets/work/podcastitmatters.pdf',
+    brandChallenge:
+      'Creating a warm, credible, and instantly recognizable visual identity for a conversation-led women’s podcast hosted by Aaviah Sumit Sachdev that honors resilience, authenticity, and diverse lived journeys.',
+    whatChanged:
+      'We crafted a clean editorial podcast identity built around expressive audio-waveform motifs, monochrome portrait framing, cohesive typography, and rich deep-teal and forest-green color palettes tailored for YouTube, Instagram, and LinkedIn.',
+    brief:
+      'It Matters with Aaviah brings together women entrepreneurs, artists, leaders, activists, and changemakers through warm, in-person conversations celebrating identity, experiences, goals, and stories that deserve to be shared and heard.',
+    role: 'Podcast visual identity, cover art direction, color system exploration, and social channel launch templates.',
+    whatWeBuilt:
+      'A flexible podcast brand identity and episode announcement system pairing crisp audio-waveform graphics, high-contrast black-and-white portrait photography, clear editorial typography, and dual jewel-toned colorways across digital and social platforms.',
+    keyFeatures: [
+      'Signature audio-waveform wordmark lockup and clean display typography',
+      'Dual rich-palette art direction exploring deep teal and emerald forest tones',
+      'Editorial monochrome host portrait treatment conveying warmth and authority',
+      'Consistent social handle layout optimized for LinkedIn, Instagram, and YouTube discovery',
+    ],
+    results: 'Established a cohesive, high-trust visual identity ready for episode launches and guest spotlights across audio and social platforms.',
+    brandPortfolio: [
+      {
+        id: 'itmatters-01',
+        title: 'Podcast Cover Art & Visual Identity Exploration',
+        discipline: 'Brand Identity & Art Direction',
+        summary: 'Signature cover artwork pairing a minimalist sound-wave graphic, bold title lockup, and monochrome host portraiture across deep teal and emerald palettes.',
+        details: [
+          'Bespoke audio-waveform motif anchoring the show title lockup',
+          'Structured editorial biography layout balancing storytelling with legibility',
+          'Multi-platform social channel footer system for LinkedIn, Instagram, and YouTube',
+        ],
+        tag: 'Podcast Identity',
+      },
+    ],
+  },
+
+  // 11. CHANDLERY CO. (BRANDING)
+  {
+    id: 'chandlery-co',
+    title: 'Chandlery Co.',
+    subtitle: 'Hand-poured candle brand identity, bespoke calligraphic wordmark, and tactile jar label packaging.',
+    client: 'Chandlery Co.',
+    category: 'Branding',
+    label: 'Branding',
+    imageUrl: '/assets/homepage/services/chandleryco.png',
+    pdfUrl: '/assets/work/Chandlery.pdf',
+    brandChallenge:
+      'Shaping an intimate, artisanal brand identity for a hand-poured candle label that feels warm, understated, and gift-worthy on shelf and in the home.',
+    whatChanged:
+      'We designed a bespoke flowing script wordmark paired with refined minimalist sans sub-typography, a soft blush-rose and warm ivory color palette, and clean wraparound glass jar labels.',
+    brief:
+      'Chandlery Co. crafts small-batch hand-poured candles designed to bring calm, tactile warmth, and understated elegance to everyday living spaces.',
+    role: 'Brand identity, custom calligraphic logotype, color direction, and candle vessel label packaging design.',
+    whatWeBuilt:
+      'A serene artisanal identity suite combining a signature hand-lettered Chandlery Co. script wordmark, delicate tracked "Hand Poured Candles" subline, soft blush-rose and charcoal color applications, and minimalist wrap labels for clear glass vessels.',
+    keyFeatures: [
+      'Bespoke hand-lettered script logotype conveying artisanal warmth and craft',
+      'Dual-polarity brand lockups in charcoal ink on ivory and crisp white on blush rose',
+      'Minimalist matte wraparound candle jar labels engineered for clear glass vessels',
+      'Warm sunlit product presentation direction pairing glass, wax, and terrazzo textures',
+    ],
+    results: 'Delivered a timeless, cohesive identity and packaging system positioning Chandlery Co. as a refined artisanal home-fragrance brand.',
+    brandPortfolio: [
+      {
+        id: 'chandlery-01',
+        title: 'Calligraphic Wordmark & Color System',
+        discipline: 'Logo & Brand Identity',
+        summary: 'Fluid hand-lettered wordmark paired with minimalist uppercase sub-typography in soft blush rose, warm ivory, and charcoal.',
+        details: [
+          'Custom signature script logotype optimized for small-scale print and labels',
+          'Primary charcoal-on-white and white-on-blush-rose identity applications',
+          'Minimalist wide-tracked sans-serif descriptor for refined editorial balance',
+        ],
+        tag: 'Visual Identity',
+      },
+      {
+        id: 'chandlery-02',
+        title: 'Hand-Poured Glass Vessel Label System',
+        discipline: 'Packaging & Product Presentation',
+        summary: 'Soft blush-rose wraparound jar labels crafted to complement clear glass vessels and natural ivory soy wax.',
+        details: [
+          'Matte tactile label stock balancing softness with crisp white logotype reproduction',
+          'Clean centered label geometry framed by natural wax luminance',
+          'Editorial product art direction styled on speckled terrazzo plinths',
+        ],
+        tag: 'Packaging Design',
+      },
+    ],
+  },
 ];
-
-

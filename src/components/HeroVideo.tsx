@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { ArrowUpRight } from 'lucide-react';
-import heroDesignStudio from '../assets/images/hero_design_studio_1796035269017.jpg';
+import heroStudioEditorial from '../assets/images/hero_studio_editorial_1796046202189.jpg';
 
 interface HeroVideoProps {
   onNavigateToWork: () => void;
@@ -29,11 +29,11 @@ export const HeroVideo: React.FC<HeroVideoProps> = ({
           className="hidden lg:block absolute inset-0 z-0 pointer-events-none"
         >
           <img
-            src={heroDesignStudio}
+            src={heroStudioEditorial}
             alt=""
             referrerPolicy="no-referrer"
             onError={() => setImgFailed(true)}
-            className="w-full h-full object-cover object-[42%_center] xl:object-right select-none"
+            className="w-full h-full object-cover object-center select-none"
           />
         </div>
       )}
@@ -84,8 +84,8 @@ export const HeroVideo: React.FC<HeroVideoProps> = ({
       {!imgFailed && (
         <div className="lg:hidden w-full aspect-[16/10] sm:aspect-[16/9] bg-[#EBE5D9] overflow-hidden">
           <img
-            src={heroDesignStudio}
-            alt="Curated brand design studio table with a linen-bound brand book, color paper swatches, embossed stationery cards, and a brass architect ruler in warm sunlight"
+            src={heroStudioEditorial}
+            alt="Sunlit creative design studio interior with a travertine worktable, open editorial portfolio monograph, color swatches, olive packaging box, laptop, and linen-bound design books"
             referrerPolicy="no-referrer"
             onError={() => setImgFailed(true)}
             className="w-full h-full object-cover object-right select-none"
