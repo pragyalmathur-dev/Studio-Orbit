@@ -182,11 +182,6 @@ export const HomePage: React.FC<HomePageProps> = ({ onSelectSection }) => {
                     )}
                   </button>
 
-                  {/* Unboxed Category Metadata */}
-                  <span className="block text-[11px] uppercase tracking-[0.16em] text-[#57534B] mb-2">
-                    {project.category}
-                  </span>
-
                   {/* Project Title */}
                   <h3 className="font-serif text-[1.75rem] sm:text-[2rem] leading-[1.1] text-[#211F1B] font-normal mb-3">
                     <button
