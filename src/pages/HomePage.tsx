@@ -9,7 +9,6 @@ import {
 } from '../data/studioContent';
 import { ArrowUpRight } from 'lucide-react';
 import aboutDesignStudio from '../assets/images/about_design_studio_1796035268984.jpg';
-import selectedWorkEditorial from '../assets/images/selected_work_editorial_1796037917601.jpg';
 import { SectionId } from '../components/Navigation';
 
 interface HomePageProps {
@@ -77,7 +76,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onSelectSection }) => {
                 A studio for brands with intent.
               </h2>
 
-              <div className="space-y-4 text-[15px] sm:text-base text-[#211F1B]/85 leading-[1.68] font-normal mb-9">
+              <div className="space-y-4 text-[15px] sm:text-base text-[#211F1B]/85 leading-[1.68] font-normal">
                 <p>
                   Studio Orbit is a design-forward creative studio focused on brand transformation, identity systems, and narrative motion design.
                 </p>
@@ -87,20 +86,6 @@ export const HomePage: React.FC<HomePageProps> = ({ onSelectSection }) => {
                 <p>
                   Design craft is our foundation. We integrate modern AI tools into our design workflow to expand our visual exploration, build custom motion assets, and push narrative boundaries.
                 </p>
-              </div>
-
-              <div>
-                <a
-                  href="#our-focus"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    onSelectSection('our-focus');
-                  }}
-                  className="group inline-flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.16em] text-[#211F1B] border-b border-[#211F1B] pb-1.5 hover:opacity-70 transition-opacity whitespace-nowrap"
-                >
-                  <span>WHAT WE DO</span>
-                  <ArrowUpRight className="w-3.5 h-3.5 stroke-[1.75] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                </a>
               </div>
             </div>
           </div>
@@ -129,22 +114,11 @@ export const HomePage: React.FC<HomePageProps> = ({ onSelectSection }) => {
 
             <h2
               id="selected-work-heading"
-              className="text-[2.5rem] sm:text-[3.25rem] lg:text-[3.85rem] text-[#211F1B] font-light leading-[1.04] tracking-[-0.025em] mb-9"
+              className="text-[2.5rem] sm:text-[3.25rem] lg:text-[3.85rem] text-[#211F1B] font-light leading-[1.04] tracking-[-0.025em]"
             >
               Selected<br className="hidden lg:inline" />{' '}
               Work.
             </h2>
-
-            <div>
-              <a
-                href="#project-collection"
-                onClick={handleScrollToCollection}
-                className="group inline-flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.16em] text-[#211F1B] border-b border-[#211F1B] pb-1.5 hover:opacity-70 transition-opacity whitespace-nowrap"
-              >
-                <span>VIEW ALL PROJECTS</span>
-                <ArrowUpRight className="w-3.5 h-3.5 stroke-[1.75] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-              </a>
-            </div>
           </div>
 
           {/* Right 63% Editorial Brand Identity Showcase Photograph */}
@@ -156,8 +130,8 @@ export const HomePage: React.FC<HomePageProps> = ({ onSelectSection }) => {
           >
             {!workHeroImgError ? (
               <img
-                src={selectedWorkEditorial}
-                alt="Editorial brand identity deliverables including a matte olive packaging box, open art direction monograph, debossed stationery, and portfolio folder on sunlit travertine"
+                src="/assets/aistudio/image_1f726b0c.png"
+                alt="Ledor Belgian Chocolate luxury packaging design and brand identity showcase"
                 referrerPolicy="no-referrer"
                 onError={() => setWorkHeroImgError(true)}
                 className="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.02]"
@@ -278,7 +252,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onSelectSection }) => {
                 We would love to learn more about your business. If you’d like to get in touch, please reach out to us at
               </p>
 
-              <div className="space-y-2.5 mb-8">
+              <div className="space-y-2.5">
                 <div>
                   <a
                     href={`mailto:${STUDIO_CONFIG.email}`}
@@ -295,15 +269,10 @@ export const HomePage: React.FC<HomePageProps> = ({ onSelectSection }) => {
                     {STUDIO_CONFIG.phoneFormatted}
                   </a>
                 </div>
+                <p className="text-base sm:text-lg text-[#F4F0E8]/80 font-light pt-1">
+                  {STUDIO_CONFIG.location}
+                </p>
               </div>
-
-              <a
-                href={`mailto:${STUDIO_CONFIG.email}`}
-                className="group inline-flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.18em] text-[#F4F0E8] border-b border-[#F4F0E8] pb-1.5 hover:opacity-75 transition-opacity whitespace-nowrap"
-              >
-                <span>GET IN TOUCH</span>
-                <ArrowUpRight className="w-3.5 h-3.5 stroke-[1.75] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-              </a>
             </div>
           </div>
         </div>

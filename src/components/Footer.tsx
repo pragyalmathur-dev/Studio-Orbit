@@ -21,7 +21,7 @@ export const Footer: React.FC<FooterProps> = ({ onSelectSection }) => {
       <div className="w-full px-6 md:px-[6.5%] py-14 lg:py-16">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-[#F4F0E8]/15">
           {/* Brand Wordmark & Summary */}
-          <div className="md:col-span-5 space-y-3">
+          <div className="md:col-span-7 space-y-3">
             <a
               href="#hero"
               onClick={(e) => handleLinkClick(e, 'hero')}
@@ -35,7 +35,7 @@ export const Footer: React.FC<FooterProps> = ({ onSelectSection }) => {
           </div>
 
           {/* Navigation — Exact Same Five Links & Order */}
-          <div className="md:col-span-3 space-y-4">
+          <div className="md:col-span-5 lg:pl-12 space-y-4">
             <span className="block text-[11px] uppercase tracking-[0.18em] text-[#F4F0E8]/60">
               Navigation
             </span>
@@ -54,43 +54,6 @@ export const Footer: React.FC<FooterProps> = ({ onSelectSection }) => {
                 ))}
               </ul>
             </nav>
-          </div>
-
-          {/* Direct Contact Details */}
-          <div className="md:col-span-4 space-y-4">
-            <span className="block text-[11px] uppercase tracking-[0.18em] text-[#F4F0E8]/60">
-              Direct Contact
-            </span>
-            <div className="space-y-3 text-sm">
-              <div>
-                <span className="block text-[11px] uppercase tracking-[0.14em] text-[#F4F0E8]/55 mb-1">
-                  Email
-                </span>
-                <a
-                  href={`mailto:${STUDIO_CONFIG.email}`}
-                  className="text-[#F4F0E8] border-b border-[#F4F0E8]/40 hover:border-[#F4F0E8] pb-0.5 transition-colors inline-block"
-                >
-                  {STUDIO_CONFIG.email}
-                </a>
-              </div>
-              <div>
-                <span className="block text-[11px] uppercase tracking-[0.14em] text-[#F4F0E8]/55 mb-1">
-                  Telephone
-                </span>
-                <a
-                  href={`tel:${STUDIO_CONFIG.phoneTel}`}
-                  className="text-[#F4F0E8] border-b border-[#F4F0E8]/40 hover:border-[#F4F0E8] pb-0.5 transition-colors inline-block"
-                >
-                  {STUDIO_CONFIG.phoneFormatted}
-                </a>
-              </div>
-              <div>
-                <span className="block text-[11px] uppercase tracking-[0.14em] text-[#F4F0E8]/55 mb-1">
-                  Location
-                </span>
-                <span className="text-[#F4F0E8]/85">{STUDIO_CONFIG.location}</span>
-              </div>
-            </div>
           </div>
         </div>
 

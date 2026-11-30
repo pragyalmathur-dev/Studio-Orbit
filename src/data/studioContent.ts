@@ -595,22 +595,22 @@ export const SELECTED_PROJECTS: SelectedProject[] = [
     ],
   },
 
-  // 6. NORBU: THE MONTANNA (IHCL SELEQTIONS) (BRAND TRANSFORMATION)
+  // 6. NORBU: THE MONTANNA (TAJ SELEQTIONS) (BRAND TRANSFORMATION)
   {
     id: 'norbu-the-montanna',
-    title: 'Norbu: The Montanna (IHCL Seleqtions)',
-    subtitle: 'Boutique Himalayan retreat branding, guest journey touchpoints, and IHCL Seleqtions luxury collateral system.',
-    client: 'IHCL Seleqtions & Norbu Hospitality',
+    title: 'Norbu: The Montanna (Taj Seleqtions)',
+    subtitle: 'Boutique Himalayan retreat branding, guest journey touchpoints, and Taj Seleqtions luxury collateral system.',
+    client: 'Taj Seleqtions & Norbu Hospitality',
     category: 'Brand Transformation',
     label: 'Brand Transformation',
     imageUrl: '/assets/homepage/services/norbuthemontanna.png',
     pdfUrl: '/assets/work/norbuthemontanna.pdf',
     brandChallenge:
-      'Positioning a boutique mountain sanctuary in the Himalayas within the prestigious IHCL Seleqtions umbrella while preserving its intimate, soul-stirring Himalayan identity and distinct Tibetan-inspired heritage.',
+      'Positioning a boutique mountain sanctuary in the Himalayas within the prestigious Taj Seleqtions umbrella while preserving its intimate, soul-stirring Himalayan identity and distinct Tibetan-inspired heritage.',
     whatChanged:
-      'We refined the retreat visual identity, designed tactile guest collateral, curated seasonal culinary campaign graphics, and harmonized IHCL brand standards with authentic local craftsmanship and mountain serenity.',
+      'We refined the retreat visual identity, designed tactile guest collateral, curated seasonal culinary campaign graphics, and harmonized Taj Seleqtions brand standards with authentic local craftsmanship and mountain serenity.',
     brief:
-      'Nestled in pristine mountain ridges, Norbu: The Montanna (IHCL Seleqtions) offers a bespoke sanctuary where traditional Himalayan architecture meets the warm, storied hospitality of IHCL.',
+      'Nestled in pristine mountain ridges, Norbu: The Montanna (Taj Seleqtions) offers a bespoke sanctuary where traditional Himalayan architecture meets the warm, storied hospitality of Taj.',
     role: 'Brand strategy, identity refinement, tactile guest stationery, seasonal hospitality campaigns, and experiential print suites.',
     whatWeBuilt:
       'An elevated hospitality identity system incorporating copper-gold foil detailing, textured botanical stationery, seasonal dining menus, curated local excursion booklets, and bespoke guest room amenities.',
@@ -618,9 +618,9 @@ export const SELECTED_PROJECTS: SelectedProject[] = [
       'Tactile guest arrival suites with warm Himalayan welcomes and handwritten estate scrolls',
       'Seasonal dining & Valentine curated campaign materials celebrating mountain gastronomy',
       'Handcrafted room directory and nature trail compendiums highlighting indigenous flora and heritage trails',
-      'Cohesive brand alignment bridging IHCL luxury benchmarks with soulful boutique intimacy',
+      'Cohesive brand alignment bridging Taj luxury benchmarks with soulful boutique intimacy',
     ],
-    results: 'Elevated brand perception among discerning luxury travelers and unified property collateral under IHCL Seleqtions standards.',
+    results: 'Elevated brand perception among discerning luxury travelers and unified property collateral under Taj Seleqtions standards.',
     brandPortfolio: [
       {
         id: 'norbu-01',
@@ -789,6 +789,72 @@ export const SELECTED_PROJECTS: SelectedProject[] = [
           'Private viewing presentation display mats crafted from Italian suede',
         ],
         tag: 'Client Collateral',
+      },
+    ],
+  },
+
+  // 9. VEDAM WORLD SCHOOL (BRANDING)
+  {
+    id: 'vedam-world-school',
+    title: 'Vedam World School',
+    subtitle: 'Mainline advertising, admissions campaigns, print brochures, school almanacs, and transit branding.',
+    client: 'Vedam World School (Amar Ujala Group)',
+    category: 'Branding',
+    label: 'Branding',
+    imageUrl: '/assets/homepage/services/vedamworldschool.png',
+    pdfUrl: '/assets/work/vedamworldschool.pdf',
+    brandChallenge:
+      'Positioning a progressive CBSE institution in Lucknow with a distinctive "Culture First" identity that communicates both academic rigor and holistic development across print, outdoor, and campus touchpoints.',
+    whatChanged:
+      'We created an integrated brand campaign spanning mainline newspaper ads, highway hoardings, admissions brochures, school bus wraps, illustrated student workbooks, and annual function collateral.',
+    brief:
+      'Vedam World School is a progressive educational institution located in Lucknow, Uttar Pradesh, dedicated to nurturing well-rounded learners by blending strong academic foundations with holistic development across arts, sports, languages, and technology.',
+    role: 'Mainline advertising, digital and print ads, admissions brochures, school almanacs, transit branding, and event collateral.',
+    whatWeBuilt:
+      'A cohesive education campaign and collateral system anchored in the "Culture First CBSE School" positioning—including regional print advertisements, outdoor billboards, institutional brochures, fleet bus wraps, illustrated student workbooks, and Kritam annual celebration invitations.',
+    keyFeatures: [
+      'Mainline newspaper jackets, front-page strips, and regional admissions campaigns',
+      'High-impact outdoor hoardings and school bus fleet wraps across Lucknow campuses',
+      'Institutional admissions brochures, illustrated student workbooks, and school almanacs',
+      'Bespoke annual function event invitations ("Kritam") and campus communication suites',
+    ],
+    results: 'Built strong regional visibility and cohesive parent communications across Lucknow’s Ayodhya Road and Sitapur Road campuses.',
+    brandPortfolio: [
+      {
+        id: 'vedam-01',
+        title: 'Mainline Print & Outdoor Admissions Campaigns',
+        discipline: 'Mainline Advertising & OOH',
+        summary: 'High-visibility "Culture First CBSE School" billboards, Amar Ujala newspaper jackets, and digital admissions creatives.',
+        details: [
+          'Large-format highway hoardings highlighting holistic learning and IITian-led pedagogy',
+          'Full-page newspaper jackets and bottom-strip print advertisements',
+          'Digital admissions campaigns covering robotics, sports, and future-ready learning',
+        ],
+        tag: 'Mainline Advertising',
+      },
+      {
+        id: 'vedam-02',
+        title: 'Institutional Brochures, Almanacs & Student Workbooks',
+        discipline: 'Editorial & Print Design',
+        summary: 'Cohesive admissions prospectus, school almanac, and illustrated primary workbooks tailored to students and parents.',
+        details: [
+          'Landscape institutional brochure pairing campus photography with educational philosophy',
+          'Custom illustrated student workbook covers designed for young learners',
+          'Structured academic almanac and parent communication guides',
+        ],
+        tag: 'Print & Editorial',
+      },
+      {
+        id: 'vedam-03',
+        title: 'School Bus Fleet Wraps & Annual Function Collateral',
+        discipline: 'Transit & Event Branding',
+        summary: 'Full-body school bus transit graphics and formal invitations for the Kritam annual celebration.',
+        details: [
+          'High-contrast maroon and yellow school bus wraps reinforcing daily city recall',
+          'Illustrated architectural invitation suite for the Kritam annual function',
+          'Consistent typographic and emblem treatment across all campus touchpoints',
+        ],
+        tag: 'Transit & Events',
       },
     ],
   },
