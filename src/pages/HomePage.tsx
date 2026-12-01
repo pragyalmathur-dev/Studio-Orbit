@@ -8,7 +8,7 @@ import {
   SelectedProject,
 } from '../data/studioContent';
 import { ArrowUpRight } from 'lucide-react';
-import aboutDesignStudio from '../assets/images/about_design_studio_1796035268984.jpg';
+import aboutStudioAtelier from '../assets/images/about_studio_atelier_1796100562009.jpg';
 import { SectionId } from '../components/Navigation';
 
 interface HomePageProps {
@@ -45,8 +45,8 @@ export const HomePage: React.FC<HomePageProps> = ({ onSelectSection }) => {
           <div className="order-2 lg:order-1 bg-[#EBE5D9] overflow-hidden min-h-[300px] sm:min-h-[420px] lg:min-h-[580px]">
             {!aboutImgError ? (
               <img
-                src={aboutDesignStudio}
-                alt="Sunlit creative design studio worktable with open layout sketchbook, print proofs, muted olive color swatches, laptop, and portfolio monograph"
+                src={aboutStudioAtelier}
+                alt="Sunlit creative design studio atelier with a linen moodboard of muted olive and stone swatches, open design monograph, Pantone fan, packaging samples, and brass desk lamp"
                 referrerPolicy="no-referrer"
                 onError={() => setAboutImgError(true)}
                 className="w-full h-full object-cover object-center"
@@ -130,8 +130,8 @@ export const HomePage: React.FC<HomePageProps> = ({ onSelectSection }) => {
           >
             {!workHeroImgError ? (
               <img
-                src="/assets/aistudio/image_1f726b0c.png"
-                alt="Ledor Belgian Chocolate luxury packaging design and brand identity showcase"
+                src="/assets/aistudio/image_481f4c7a.png"
+                alt="Ledor Belgian Chocolates luxury packaging boxes and artisanal truffles showcase"
                 referrerPolicy="no-referrer"
                 onError={() => setWorkHeroImgError(true)}
                 className="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.02]"
