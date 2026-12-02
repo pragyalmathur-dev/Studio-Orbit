@@ -19,15 +19,6 @@ export const HomePage: React.FC<HomePageProps> = ({ onSelectSection }) => {
   const [selectedProject, setSelectedProject] = useState<SelectedProject | null>(null);
   const [imgErrors, setImgErrors] = useState<Record<string, boolean>>({});
   const [aboutImgError, setAboutImgError] = useState(false);
-  const [workHeroImgError, setWorkHeroImgError] = useState(false);
-
-  const handleScrollToCollection = (e: React.MouseEvent<HTMLAnchorElement>) => {
-    e.preventDefault();
-    const el = document.getElementById('project-collection');
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
 
   return (
     <div className="w-full bg-[#F4F0E8] text-[#211F1B]">
@@ -73,7 +64,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onSelectSection }) => {
                 id="about-heading"
                 className="text-[2.25rem] sm:text-[2.85rem] lg:text-[3.35rem] text-[#211F1B] font-light leading-[1.08] tracking-[-0.025em] mb-7"
               >
-                A studio for brands with intent.
+                A studio for brands with intent
               </h2>
 
               <div className="space-y-4 text-[15px] sm:text-base text-[#211F1B]/85 leading-[1.68] font-normal">
@@ -95,59 +86,32 @@ export const HomePage: React.FC<HomePageProps> = ({ onSelectSection }) => {
       {/* 3. WHAT WE DO — KINETIC ORBITAL EDITORIAL SHOWCASE */}
       <WhatWeDoMarquee />
 
-      {/* 4. OUR WORK — ASYMMETRICAL 37% / 63% SPLIT + IMAGE-LED CASE STUDY GRID */}
+      {/* 4. OUR WORK — EDITORIAL HEADER + IMAGE-LED CASE STUDY GRID */}
       <section
         id="selected-work"
         aria-labelledby="selected-work-heading"
         className="w-full bg-[#F4F0E8] scroll-mt-16 md:scroll-mt-20"
       >
-        {/* Asymmetrical Split Introduction (37% Ivory Panel / 63% Featured Portfolio Photo) */}
-        <div className="grid grid-cols-1 lg:grid-cols-[37%_63%] items-stretch">
-          {/* Left 37% Text Panel */}
-          <div className="bg-[#F4F0E8] px-6 py-16 sm:px-12 sm:py-20 lg:pl-[17.5%] lg:pr-12 lg:py-24 flex flex-col justify-center">
-            <div className="flex items-center gap-4 mb-6">
-              <span className="text-[11px] font-medium uppercase tracking-[0.18em] text-[#211F1B]">
-                OUR WORK
-              </span>
-              <span aria-hidden="true" className="w-10 h-px bg-[#211F1B]/40 shrink-0" />
-            </div>
-
-            <h2
-              id="selected-work-heading"
-              className="text-[2.5rem] sm:text-[3.25rem] lg:text-[3.85rem] text-[#211F1B] font-light leading-[1.04] tracking-[-0.025em]"
-            >
-              Selected<br className="hidden lg:inline" />{' '}
-              Work.
-            </h2>
+        <div className="w-full px-6 md:px-[6.5%] pt-20 pb-12 lg:pt-24 lg:pb-16">
+          <div className="flex items-center gap-4 mb-4">
+            <span className="text-[11px] font-medium uppercase tracking-[0.18em] text-[#211F1B]">
+              OUR WORK
+            </span>
+            <span aria-hidden="true" className="w-10 h-px bg-[#211F1B]/40 shrink-0" />
           </div>
 
-          {/* Right 63% Editorial Brand Identity Showcase Photograph */}
-          <a
-            href="#project-collection"
-            onClick={handleScrollToCollection}
-            aria-label="Scroll to all Selected Work projects"
-            className="group relative block w-full bg-[#EBE5D9] overflow-hidden min-h-[280px] sm:min-h-[400px] lg:min-h-[540px] cursor-pointer focus-visible:outline-2 focus-visible:outline-[#383D2B] focus-visible:outline-offset-[-2px]"
+          <h2
+            id="selected-work-heading"
+            className="text-[2.5rem] sm:text-[3.25rem] lg:text-[3.75rem] text-[#211F1B] font-light leading-[1.04] tracking-[-0.025em]"
           >
-            {!workHeroImgError ? (
-              <img
-                src="/assets/aistudio/image_481f4c7a.png"
-                alt="Ledor Belgian Chocolates luxury packaging boxes and artisanal truffles showcase"
-                referrerPolicy="no-referrer"
-                onError={() => setWorkHeroImgError(true)}
-                className="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.02]"
-              />
-            ) : (
-              <div className="w-full h-full min-h-[320px] flex items-center justify-center p-10 bg-[#E5DEC9]">
-                <span className="text-3xl font-light text-[#211F1B]">Selected Work</span>
-              </div>
-            )}
-          </a>
+            Selected Work
+          </h2>
         </div>
 
         {/* Image-Led Case Study Grid */}
         <div
           id="project-collection"
-          className="w-full px-6 md:px-[6.5%] py-20 lg:py-28 border-t border-[#211F1B]/12 scroll-mt-16 md:scroll-mt-20"
+          className="w-full px-6 md:px-[6.5%] pb-20 lg:pb-28 scroll-mt-16 md:scroll-mt-20"
         >
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-16">
             {SELECTED_PROJECTS.map((project) => (

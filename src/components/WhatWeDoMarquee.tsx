@@ -43,7 +43,7 @@ export const WhatWeDoMarquee: React.FC = () => {
         <div>
           <div className="flex items-center gap-4 mb-4">
             <span className="text-[11px] font-medium uppercase tracking-[0.18em] text-[#211F1B]">
-              WHAT WE DO
+              OUR SERVICES
             </span>
             <span aria-hidden="true" className="w-10 h-px bg-[#211F1B]/40 shrink-0" />
           </div>
