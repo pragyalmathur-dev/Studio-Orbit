@@ -45,6 +45,7 @@ export interface SelectedProject {
   pdfUrl?: string;
   results?: string;
   brandPortfolio?: BrandPortfolioItem[];
+  hideViewMore?: boolean;
 }
 
 export function getProjectPdfUrl(project: SelectedProject): string {
@@ -869,6 +870,7 @@ export const SELECTED_PROJECTS: SelectedProject[] = [
     label: 'Branding',
     imageUrl: '/assets/homepage/services/podcastitmatters.png',
     pdfUrl: '/assets/work/podcastitmatters.pdf',
+    hideViewMore: true,
     brandChallenge:
       'Creating a warm, credible, and instantly recognizable visual identity for a conversation-led women’s podcast hosted by Aaviah Sumit Sachdev that honors resilience, authenticity, and diverse lived journeys.',
     whatChanged:

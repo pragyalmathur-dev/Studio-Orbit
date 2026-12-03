@@ -158,23 +158,29 @@ export const HomePage: React.FC<HomePageProps> = ({ onSelectSection }) => {
                   </h3>
 
                   {/* Existing Case Study Summary */}
-                  <div className="space-y-2.5 text-sm text-[#57534B] leading-[1.6] mb-6">
+                  <div
+                    className={`space-y-2.5 text-sm text-[#57534B] leading-[1.6] ${
+                      project.hideViewMore ? '' : 'mb-6'
+                    }`}
+                  >
                     <p className="line-clamp-2">{project.brandChallenge}</p>
                     <p className="text-[#211F1B]/80 line-clamp-2">{project.whatChanged}</p>
                   </div>
                 </div>
 
                 {/* Underlined View More Action */}
-                <div className="pt-4 border-t border-[#211F1B]/12">
-                  <button
-                    type="button"
-                    onClick={() => setSelectedProject(project)}
-                    className="group/link inline-flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-[0.16em] text-[#211F1B] border-b border-[#211F1B] pb-1 hover:opacity-70 transition-opacity cursor-pointer whitespace-nowrap"
-                  >
-                    <span>VIEW MORE</span>
-                    <ArrowUpRight className="w-3.5 h-3.5 stroke-[1.75] transition-transform duration-200 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5" />
-                  </button>
-                </div>
+                {!project.hideViewMore && (
+                  <div className="pt-4 border-t border-[#211F1B]/12">
+                    <button
+                      type="button"
+                      onClick={() => setSelectedProject(project)}
+                      className="group/link inline-flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-[0.16em] text-[#211F1B] border-b border-[#211F1B] pb-1 hover:opacity-70 transition-opacity cursor-pointer whitespace-nowrap"
+                    >
+                      <span>VIEW MORE</span>
+                      <ArrowUpRight className="w-3.5 h-3.5 stroke-[1.75] transition-transform duration-200 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5" />
+                    </button>
+                  </div>
+                )}
               </article>
             ))}
           </div>
